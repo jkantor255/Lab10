@@ -8,7 +8,11 @@ export default function NotFound() {
 
       <p>Strona, której szukasz, nie istnieje.</p>
 
-      <Link href="/">Wróć na stronę główną</Link>
+      <div>
+        <Link href="/product-list">Wróć do katalogu</Link>
+        {" · "}
+        <Link href="/">Strona główna</Link>
+      </div>
     </main>
   );
 }

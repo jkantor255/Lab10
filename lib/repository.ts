@@ -1,33 +1,25 @@
 import "server-only";
 
-import productsJson from "@/data/products.json";
-
+import { prisma } from "@/lib/db";
 import {
-  validateProducts,
-  sortProducts,
-  filterProducts,
-  type Product,
-  type ProductType,
-  type SortOrder,
-  type Availability,
+  getProduct as queryProduct,
+  getProducts as queryProducts,
+} from "./product-queries";
+import type {
+  Product,
+  ProductType,
+  SortOrder,
+  Availability,
 } from "./products";
-
-const products = validateProducts(productsJson);
 
 export async function getProducts(opts?: {
   sort?: SortOrder;
   availability?: Availability;
   type?: ProductType;
 }): Promise<Product[]> {
-  const filtered = filterProducts(
-    products,
-    opts?.availability ?? "all",
-    opts?.type,
-  );
-
-  return sortProducts(filtered, opts?.sort);
+  return queryProducts(prisma, opts);
 }
 
 export async function getProduct(id: number): Promise<Product | null> {
-  return products.find((p) => p.id === id) ?? null;
+  return queryProduct(prisma, id);
 }

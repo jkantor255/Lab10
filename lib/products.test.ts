@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { Buffer } from "node:buffer";
 
 import productsJson from "../data/products.json";
 
@@ -39,6 +40,18 @@ describe("products", () => {
       expect(() => validateProducts(invalidProducts)).toThrow();
     });
 
+    it("enforces the PostgreSQL integer range for IDs, price, and stock", () => {
+      for (const invalid of [
+        { id: 2147483648 },
+        { price: 2147483648 },
+        { amount: 2147483648 },
+      ]) {
+        expect(() =>
+          validateProducts([{ ...products[0], ...invalid }]),
+        ).toThrow();
+      }
+    });
+
     it("odrzuca duplikat id", () => {
       const invalidProducts: Product[] = [
         products[0],
@@ -67,14 +80,19 @@ describe("products", () => {
   describe("sortProducts", () => {
     it("sortuje produkty po nazwie", () => {
       const result = sortProducts(products, "name");
+      const expected = [...products].sort(
+        (left, right) =>
+          Buffer.compare(
+            Buffer.from(left.name, "utf8"),
+            Buffer.from(right.name, "utf8"),
+          ) ||
+          left.id - right.id,
+      );
 
       expect(result.length).toBe(products.length);
-
-      for (let i = 1; i < result.length; i++) {
-        expect(
-          result[i - 1].name.localeCompare(result[i].name),
-        ).toBeLessThanOrEqual(0);
-      }
+      expect(result.map((product) => product.id)).toEqual(
+        expected.map((product) => product.id),
+      );
     });
 
     it("sortuje produkty po dacie malejąco", () => {
@@ -83,10 +101,57 @@ describe("products", () => {
       expect(result.length).toBe(products.length);
 
       for (let i = 1; i < result.length; i++) {
-        expect(new Date(result[i - 1].date).getTime()).toBeGreaterThanOrEqual(
-          new Date(result[i].date).getTime(),
-        );
+        const previous = result[i - 1];
+        const current = result[i];
+        const previousDate = new Date(previous.date).getTime();
+        const currentDate = new Date(current.date).getTime();
+        expect(previousDate).toBeGreaterThanOrEqual(currentDate);
+        if (previousDate === currentDate) {
+          expect(previous.id).toBeLessThan(current.id);
+        }
       }
+    });
+
+    it("uses ascending IDs to break name ties", () => {
+      const tied = [
+        { ...products[0], id: 2, name: "Same" },
+        { ...products[1], id: 1, name: "Same" },
+      ];
+
+      expect(sortProducts(tied, "name").map((product) => product.id)).toEqual([
+        1, 2,
+      ]);
+    });
+
+    it("matches UTF-8 byte ordering for case and Polish characters", () => {
+      const names = ["żółć", "a", "Ą", "Z", "ą", "A"];
+      const tied = names.map((name, index) => ({
+        ...products[0],
+        id: names.length - index,
+        name,
+      }));
+      const expected = [...tied].sort(
+        (left, right) =>
+          Buffer.compare(
+            Buffer.from(left.name, "utf8"),
+            Buffer.from(right.name, "utf8"),
+          ) || left.id - right.id,
+      );
+
+      expect(sortProducts(tied, "name").map((product) => product.id)).toEqual(
+        expected.map((product) => product.id),
+      );
+    });
+
+    it("uses ascending IDs to break date ties", () => {
+      const tied = [
+        { ...products[0], id: 2, date: "2026-01-01T00:00:00.000Z" },
+        { ...products[1], id: 1, date: "2026-01-01T00:00:00Z" },
+      ];
+
+      expect(sortProducts(tied, "date").map((product) => product.id)).toEqual([
+        1, 2,
+      ]);
     });
 
     it("nie modyfikuje danych wejściowych", () => {

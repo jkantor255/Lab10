@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
+import NavLink from "@/app/components/nav-link";
+import { AuthButtons } from "@/app/components/auth-buttons";
+import { isAuthenticationConfigured } from "@/lib/auth";
+import { getCurrentSession } from "@/lib/session";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,19 +21,27 @@ export const metadata: Metadata = {
   description: "Sklep internetowy",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await getCurrentSession();
+
   return (
     <html lang="pl" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <nav className="navigation">
-          <Link href="/">Sklep</Link> <Link href="/product-list">Produkty</Link>
-          <Link href="/basket">Koszyk</Link>
-          <Link href="/order-history">Historia zamówień</Link>
-          <Link href="/about">O projekcie</Link>
+          <NavLink href="/">Sklep</NavLink>
+          <NavLink href="/product-list">Produkty</NavLink>
+          <NavLink href="/basket">Koszyk</NavLink>
+          <NavLink href="/order-history">Historia zamówień</NavLink>
+          <NavLink href="/about">O projekcie</NavLink>
+          <NavLink href="/catalog">Kategorie</NavLink>
+          <AuthButtons
+            userName={session?.user.name ?? null}
+            configured={isAuthenticationConfigured()}
+          />
         </nav>
         {children}
       </body>

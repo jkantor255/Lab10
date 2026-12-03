@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -27,6 +29,7 @@ a {
 
 .navigation {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 24px;
   padding: 24px 32px;
@@ -35,6 +38,22 @@ a {
 
 .navigation a:hover {
   text-decoration: underline;
+}
+
+.navigation .navigationLinkActive {
+  color: #0f766e;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #2dd4bf;
+  outline-offset: 3px;
 }
 
 .home {

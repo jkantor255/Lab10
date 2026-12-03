@@ -1,5 +1,7 @@
 "use client";
 
+import ErrorFallback from "@/app/components/error-fallback";
+
 export default function Error({
   reset,
 }: {
@@ -8,11 +10,7 @@ export default function Error({
 }) {
   return (
     <main>
-      <h1>Wystąpił błąd</h1>
-
-      <p>Nie udało się załadować strony.</p>
-
-      <button onClick={() => reset()}>Spróbuj ponownie</button>
+      <ErrorFallback reset={reset} />
     </main>
   );
 }
