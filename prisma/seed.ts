@@ -198,7 +198,7 @@ async function main() {
         },
       });
     }
-  });
+  }, { timeout: 30_000 });
 
   console.log(
     `Seeded ${CATEGORIES.length} categories and ${products.length} products.`,
