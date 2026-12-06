@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NextJS Labs of BackEnd Programming
 
 ## Lab 09 — GitHub OAuth i własny koszyk
@@ -287,3 +288,6 @@ jest udawanym 404 lub pustym wynikiem.
 - [Transakcje Prisma 7](https://www.prisma.io/docs/orm/prisma-client/queries/transactions)
 - [PostgreSQL constraints](https://www.postgresql.org/docs/17/ddl-constraints.html)
 - [EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html)
+=======
+# Lab10
+>>>>>>> 13febfba0b61aa268b487d27773770d334e7acbc
