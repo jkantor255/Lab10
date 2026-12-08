@@ -46,3 +46,7 @@ next-env.d.ts
 
 # local database backups
 /backups
+
+# Playwright browser artifacts
+/test-results
+/playwright-report

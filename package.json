@@ -29,7 +29,8 @@
     "db:test:prepare": "npm run db:test:reset && npm run db:test:seed",
     "db:backup": "tsx scripts/backup-database.ts",
     "db:restore": "tsx scripts/restore-database.ts",
-    "test:latency": "tsx scripts/measure-latency.ts"
+    "test:latency": "tsx scripts/measure-latency.ts",
+    "test:e2e": "npm run db:test:prepare && playwright test"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.14",
@@ -47,6 +48,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.1",
     "@types/pg": "8.23.1",

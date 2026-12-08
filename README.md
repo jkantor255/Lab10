@@ -49,6 +49,25 @@ błędów. Parametry `APP_URL`, `LATENCY_PATHS`, `LATENCY_WARMUPS` i
 `LATENCY_ITERATIONS` pozwalają dostosować próbę. Wyniki są lokalnym pomiarem i
 zależą od maszyny, cache, bazy oraz obciążenia sieci; nie są gwarancją SLA.
 
+## Test przeglądarkowy koszyka
+
+Test E2E Playwright przygotowuje oddzielną bazę `shop_test`, uruchamia aplikację
+z danymi testowymi i sprawdza:
+
+- odmowę podglądu koszyka bez sesji,
+- dodanie produktu do koszyka,
+- zmianę ilości,
+- usunięcie pozycji i stan pustego koszyka.
+
+```bash
+npm run test:e2e
+```
+
+Sesja testowa jest tworzona bezpośrednio w bazie testowej jako zwykły rekord
+Better Auth. Test nie wywołuje GitHub OAuth, nie dodaje logowania alternatywnego
+ani publicznej trasy obejścia uwierzytelnienia. Dane OAuth aplikacji są podczas
+testu fikcyjne i serwer nie komunikuje się z GitHubem.
+
 ## Lab 09 — GitHub OAuth i własny koszyk
 
 Wersje: Better Auth `1.7.7`, adapter Prisma `1.7.14`, CLI Better Auth

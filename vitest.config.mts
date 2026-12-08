@@ -9,6 +9,9 @@ const vitestConfig = defineConfig({
       "@": resolve(rootDirectory),
     },
   },
+  test: {
+    include: ["**/*.test.{ts,tsx}"],
+  },
 });
 
 export default vitestConfig;
