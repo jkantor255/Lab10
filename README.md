@@ -1,5 +1,53 @@
-<<<<<<< HEAD
 # NextJS Labs of BackEnd Programming
+
+## Lab 10 — środowisko testowe, CI/CD, backup i wydajność
+
+Projekt posiada oddzielną bazę `shop_test` na porcie `5433`. Główna baza
+pozostaje na porcie `5432` i jest przeznaczona wyłącznie do developmentu lub
+odtworzonego środowiska demonstracyjnego.
+
+```bash
+docker compose up -d --wait
+npm run db:test:prepare
+npm run test:integration
+npm run test:reservation
+npm run test:index-plan
+```
+
+`db:test:prepare` usuwa i odtwarza wyłącznie schemat lokalnej bazy
+`shop_test`, stosuje migracje i wykonuje seed. Skrypty testowe zawierają
+dodatkową kontrolę nazwy i adresu bazy i odrzucają próbę zapisów do produkcji
+lub innej lokalizacji.
+
+GitHub Actions uruchamia PostgreSQL 17, resetuje i zasiewa `shop_test`,
+następnie wykonuje lint, testy jednostkowe, testy integracyjne, test
+konkurencyjnego rezerwowania oraz plan indeksu przed buildem aplikacji.
+CI nie używa danych produkcyjnych ani wymaga danych uwierzytelniających GitHub.
+
+Lokalny backup i przywracanie odbywają się przez Docker Compose:
+
+```bash
+npm run db:backup
+npm run db:restore -- <plik.dump> --confirm
+```
+
+Pliki backupów trafiają do ignorowanego katalogu `backups/` i są tworzone w
+niestandardowym formacie `pg_dump`. Restore jest jawnie zabezpieczony flagą
+`--confirm`, aby nie uruchomić go przez pomyłkę. Przed restore należy zatrzymać
+serwer aplikacji i sprawdzić, że Compose wskazuje właściwe środowisko.
+
+Pomiar odpowiedzi przeglądarki można wykonać po uruchomieniu aplikacji:
+
+```bash
+npm run dev
+npm run test:latency
+```
+
+Domyślnie skrypt pobiera `/`, `/product-list` i `/catalog`, wykonuje rozgrzewkę
+oraz 20 pomiarów i raportuje średnią, medianę przybliżoną p50, p95 i liczbę
+błędów. Parametry `APP_URL`, `LATENCY_PATHS`, `LATENCY_WARMUPS` i
+`LATENCY_ITERATIONS` pozwalają dostosować próbę. Wyniki są lokalnym pomiarem i
+zależą od maszyny, cache, bazy oraz obciążenia sieci; nie są gwarancją SLA.
 
 ## Lab 09 — GitHub OAuth i własny koszyk
 

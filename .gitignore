@@ -43,3 +43,6 @@ next-env.d.ts
 
 # generated Prisma client
 /lib/generated/prisma
+
+# local database backups
+/backups

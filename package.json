@@ -23,7 +23,13 @@
     "test:order-snapshot": "tsx scripts/test-order-snapshot.ts",
     "test:reservation": "tsx scripts/test-concurrent-reservation.ts",
     "test:integration": "tsx scripts/test-database-integration.ts",
-    "test:index-plan": "tsx scripts/test-index-plan.ts"
+    "test:index-plan": "tsx scripts/test-index-plan.ts",
+    "db:test:reset": "tsx scripts/reset-test-database.ts",
+    "db:test:seed": "tsx scripts/seed-test-database.ts",
+    "db:test:prepare": "npm run db:test:reset && npm run db:test:seed",
+    "db:backup": "tsx scripts/backup-database.ts",
+    "db:restore": "tsx scripts/restore-database.ts",
+    "test:latency": "tsx scripts/measure-latency.ts"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.14",

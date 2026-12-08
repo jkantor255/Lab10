@@ -24,8 +24,9 @@ services:
     ports:
       - "127.0.0.1:5433:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shop -d shop_test"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d shop_test"]
       interval: 5s
+      timeout: 3s
       retries: 10
 
 volumes:
