@@ -36,9 +36,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - run: npx playwright install --with-deps chromium
       - run: npm run lint
       - run: npm run test
       - run: npm run db:test:prepare
+      - run: npm run test:e2e
       - run: npm run test:integration
       - run: npm run test:reservation
       - run: npm run test:index-plan
